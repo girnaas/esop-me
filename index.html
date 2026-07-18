@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHRK — Employee Stock Ownership Plans (ESOPs) for MENA Startups</title>
+<meta name="description" content="SHRK designs and implements Employee Stock Ownership Plans (ESOPs) for startups and SMEs across the MENA region — from plan design to cap table to rollout. Take the free 2-minute ESOP readiness assessment.">
+<meta name="keywords" content="ESOP, ESOP consultancy, employee stock ownership plan, equity compensation MENA, startup ESOP Gulf, ESOP Qatar, ESOP UAE, ESOP Saudi Arabia, equity plan design">
+<meta property="og:title" content="SHRK — ESOP Advisory for MENA Startups">
+<meta property="og:description" content="Design and implement an Employee Stock Ownership Plan built for your stage, your cap table, and your team. Free readiness assessment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://esop.me">
+<link rel="canonical" href="https://esop.me">
+<meta name="robots" content="index, follow">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-dark: #081428;
+    --gold: #c9a44c;
+    --gold-light: #e4c878;
+    --text: #1a1a1a;
+    --muted: #5c6675;
+    --bg: #ffffff;
+    --bg-alt: #f6f7f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 0;
+  }
+  header .container { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: 1px; color: #fff; }
+  .logo span { color: var(--gold); }
+  nav a { color: #cfd6e4; text-decoration: none; margin-left: 28px; font-size: 14px; }
+  nav a:hover { color: var(--gold-light); }
+
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    padding: 90px 0 100px;
+  }
+  .hero .container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-block;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  h1 { font-size: 44px; line-height: 1.15; margin: 0 0 20px; font-weight: 800; }
+  .hero p.lead { font-size: 18px; color: #c6cede; margin: 0 0 32px; max-width: 480px; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy-dark); }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .hero-card h3 { margin: 0 0 16px; font-size: 15px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px; }
+  .hero-stat { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14px; }
+  .hero-stat:last-child { border-bottom: none; }
+  .hero-stat b { color: #fff; font-size: 16px; }
+
+  section { padding: 80px 0; }
+  .section-alt { background: var(--bg-alt); }
+  .kicker { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: 30px; margin: 0 0 16px; font-weight: 800; color: var(--navy); }
+  .section-lead { color: var(--muted); font-size: 16px; max-width: 640px; margin: 0 0 40px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: #fff;
+    border: 1px solid #e6e9ee;
+    border-radius: 10px;
+    padding: 28px;
+  }
+  .card .num { color: var(--gold); font-weight: 800; font-size: 22px; margin-bottom: 10px; }
+  .card h3 { font-size: 18px; margin: 0 0 10px; color: var(--navy); }
+  .card p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+  .process { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 60px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid #e6e9ee; }
+  .step:last-child { border-bottom: none; }
+  .step .n { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .step h4 { margin: 4px 0 6px; font-size: 17px; color: var(--navy); }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .quote-band {
+    background: var(--navy);
+    color: #fff;
+    padding: 60px 0;
+    text-align: center;
+  }
+  .quote-band p { font-size: 22px; font-style: italic; max-width: 700px; margin: 0 auto; color: #e8ecf3; }
+  .quote-band span { display: block; margin-top: 18px; color: var(--gold-light); font-style: normal; font-weight: 600; font-size: 14px; }
+
+  .faq-item { border-bottom: 1px solid #e6e9ee; padding: 20px 0; }
+  .faq-item h4 { margin: 0 0 8px; font-size: 16px; color: var(--navy); }
+  .faq-item p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .form-section { background: var(--navy); color: #fff; }
+  .form-wrap { max-width: 560px; margin: 0 auto; text-align: center; }
+  .form-wrap h2 { color: #fff; }
+  .form-wrap .section-lead { color: #c6cede; margin: 0 auto 32px; }
+  form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: left;
+  }
+  label { display: block; font-size: 13px; color: #cfd6e4; margin-bottom: 6px; font-weight: 600; }
+  input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  input::placeholder, textarea::placeholder { color: #8b93a5; }
+  form .btn-primary { width: 100%; padding: 14px; font-size: 16px; }
+
+  footer { background: var(--navy-dark); color: #8b93a5; padding: 32px 0; text-align: center; font-size: 13px; }
+  footer .logo { font-size: 16px; }
+
+  /* Assessment quiz */
+  .quiz-wrap { max-width: 720px; margin: 0 auto; }
+  .quiz-card { background: #fff; border: 1px solid #e6e9ee; border-radius: 12px; padding: 32px; }
+  .quiz-progress { height: 6px; background: #e6e9ee; border-radius: 3px; margin-bottom: 28px; overflow: hidden; }
+  .quiz-progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.25s ease; }
+  .quiz-q { display: none; }
+  .quiz-q.active { display: block; }
+  .quiz-q h4 { font-size: 18px; color: var(--navy); margin: 0 0 18px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .quiz-option { display: block; border: 1px solid #dfe3e9; border-radius: 8px; padding: 13px 16px; cursor: pointer; font-size: 14.5px; color: var(--text); transition: border-color 0.15s, background 0.15s; }
+  .quiz-option:hover { border-color: var(--gold); background: #fbf8f1; }
+  .quiz-option input { display: none; }
+  .quiz-option.selected { border-color: var(--gold); background: #fbf8f1; font-weight: 600; }
+  .quiz-nav { display: flex; justify-content: space-between; gap: 12px; }
+  .quiz-nav button { padding: 11px 22px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; border: none; }
+  .quiz-nav .btn-back { background: transparent; color: var(--muted); border: 1px solid #dfe3e9; }
+  .quiz-nav .btn-next { background: var(--navy); color: #fff; }
+  .quiz-nav .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+  .quiz-result { display: none; text-align: center; }
+  .quiz-result.active { display: block; }
+  .quiz-score-band { display: inline-block; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px; }
+  .band-low { background: #eaf3ec; color: #1a7d3c; }
+  .band-mid { background: #fbf1de; color: #a06a10; }
+  .band-high { background: #fbe8e6; color: #b8382b; }
+  .quiz-result h3 { font-size: 24px; color: var(--navy); margin: 0 0 12px; }
+  .quiz-result p { color: var(--muted); font-size: 15px; max-width: 480px; margin: 0 auto 28px; }
+
+  @media (max-width: 800px) {
+    .hero .container { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">SHRK</div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#why">Why ESOPs</a>
+      <a href="#assessment">Free assessment</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Equity Ownership Advisory · MENA</span>
+      <h1>Give your team a real stake in what you're building.</h1>
+      <p class="lead">SHRK designs and implements Employee Stock Ownership Plans for startups and SMEs across the MENA region — aligning your people with your company's upside, structured properly from cap table to payout.</p>
+      <div class="cta-row">
+        <a href="#assessment" class="btn btn-primary">Take the 2-min readiness assessment</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Why founders come to us</h3>
+      <div class="hero-stat"><span>Retention risk from underpaid key hires</span></div>
+      <div class="hero-stat"><span>No clear equity strategy before their next raise</span></div>
+      <div class="hero-stat"><span>Cap table complexity nobody has time to untangle</span></div>
+      <div class="hero-stat"><span>Wanting ownership culture, not just salaries</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="kicker">Why this matters</div>
+    <h2>Equity, done badly, costs you your best people.</h2>
+    <p class="section-lead">Most companies bolt on equity compensation late, inconsistently, or without a plan for dilution, vesting, or exit. SHRK builds the structure first — so ownership becomes a real retention and performance lever, not a legal afterthought.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Plan design</h3>
+        <p>Pool sizing, vesting schedules, and eligibility rules built around your stage, runway, and hiring plan — not a generic template.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Cap table & compliance</h3>
+        <p>Clean modeling of dilution scenarios and documentation that holds up through your next funding round or exit.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Communication & rollout</h3>
+        <p>Plain-language materials so your team actually understands what they're getting — and why it matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="how">
+  <div class="container">
+    <div class="kicker">Engagement</div>
+    <h2>How an engagement runs</h2>
+    <p class="section-lead">A focused, structured process — typically 3 to 6 weeks from kickoff to a plan your team can act on.</p>
+    <div class="process">
+      <div class="step">
+        <div class="n">1</div>
+        <div><h4>Assessment</h4><p>We review your cap table, hiring plan, and goals to identify where equity can do the most work.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h4>Plan design</h4><p>We model pool size, vesting, and grant guidelines tailored to your stage and future raises.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h4>Documentation</h4><p>We prepare the legal and administrative framework needed to implement the plan cleanly.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <div><h4>Rollout support</h4><p>We help you communicate the plan to your team so it lands as the benefit it's meant to be.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote-band">
+  <div class="container">
+    <p>"The best equity plans are the ones your team understands well enough to actually value."</p>
+    <span>— SHRK Advisory Principle</span>
+  </div>
+</div>
+
+<section id="faq">
+  <div class="container">
+    <div class="kicker">Common questions</div>
+    <h2>Frequently asked</h2>
+    <div class="faq-item">
+      <h4>What stage of company do you work with?</h4>
+      <p>Primarily early- to growth-stage startups and SMEs setting up an equity plan for the first time, or restructuring one that's grown unwieldy.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Do you handle the legal documentation too?</h4>
+      <p>We design the plan and coordinate closely with your legal counsel on documentation — ensuring the structure and the paperwork match.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How long does an engagement take?</h4>
+      <p>Most plans go from assessment to rollout-ready in 3 to 6 weeks, depending on cap table complexity.</p>
+    </div>
+  </div>
+</section>
+
+<section id="assessment">
+  <div class="container quiz-wrap">
+    <div class="kicker" style="text-align:center;">Free readiness check</div>
+    <h2 style="text-align:center;">Is your company ready for an ESOP?</h2>
+    <p class="section-lead" style="text-align:center; margin-left:auto; margin-right:auto;">7 quick questions. No email required to see your score — takes about 2 minutes.</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+
+      <div class="quiz-q active" data-q="1">
+        <h4>1. What stage is your company at?</h4>
+        <div class="quiz-options" data-name="q1">
+          <label class="quiz-option"><input type="radio" name="q1" value="1"> Pre-seed / seed</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="2"> Series A</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="3"> Series B or later</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="2"> Profitable / bootstrapped, no external funding</label>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="2">
+        <h4>2. How many employees do you have?</h4>
+        <div class="quiz-options" data-name="q2">
+          <label class="quiz-option"><input type="radio" name="q2" value="1"> Under 10</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="2"> 10–30</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="3"> 30–100</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="4"> 100+</label>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="3">
+        <h4>3. Do you already have any equity compensation in place?</h4>
+        <div class="quiz-options" data-name="q3">
+          <label class="quiz-option"><input type="radio" name="q3" value="3"> No formal plan yet</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="2"> Informal / ad hoc grants here and there</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="1"> Formal plan, but it needs revisiting</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="0"> We don't think we need one</label>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="4">
+        <h4>4. Are you planning to raise funding in the next 12 months?</h4>
+        <div class="quiz-options" data-name="q4">
+          <label class="quiz-option"><input type="radio" name="q4" value="3"> Yes</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="2"> Maybe / not sure yet</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="1"> No</label>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="5">
+        <h4>5. How would you rate the risk of losing key people without better equity incentives?</h4>
+        <div class="quiz-options" data-name="q5">
+          <label class="quiz-option"><input type="radio" name="q5" value="4"> High — it's an active concern</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="2"> Medium — on our radar</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="1"> Low — not a current issue</label>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="6">
+        <h4>6. How complex is your cap table today?</h4>
+        <div class="quiz-options" data-name="q6">
+          <label class="quiz-option"><input type="radio" name="q6" value="1"> Simple — founders only</label>
+          <label class="quiz-option"><input type="radio" name="q6" value="2"> A few investors / SAFEs</label>
+          <label class="quiz-option"><input type="radio" name="q6" value="4"> Complex — multiple rounds, convertibles, several classes</label>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="7">
+        <h4>7. Do you have in-house legal or finance resources to manage an equity plan?</h4>
+        <div class="quiz-options" data-name="q7">
+          <label class="quiz-option"><input type="radio" name="q7" value="1"> Yes, dedicated resources</label>
+          <label class="quiz-option"><input type="radio" name="q7" value="2"> Some, part-time / stretched thin</label>
+          <label class="quiz-option"><input type="radio" name="q7" value="3"> None in-house</label>
+        </div>
+      </div>
+
+      <div class="quiz-nav" id="quizNav">
+        <button class="btn-back" id="quizBackBtn" onclick="quizBack()" disabled>Back</button>
+        <button class="btn-next" id="quizNextBtn" onclick="quizNext()" disabled>Next</button>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <span class="quiz-score-band" id="quizBand"></span>
+        <h3 id="quizHeadline"></h3>
+        <p id="quizBody"></p>
+        <a href="#contact" class="btn btn-primary" onclick="quizToContact()">Get my full assessment &amp; talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="contact">
+  <div class="container">
+    <div class="form-wrap">
+      <div class="kicker">Get started</div>
+      <h2>Book your free ESOP assessment</h2>
+      <p class="section-lead">Tell us a bit about your company and we'll reach out to schedule a call.</p>
+      <form action="mailto:hello@esop.me" method="post" enctype="text/plain">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" required>
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" placeholder="Company name" required>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" required>
+        <label for="contactMessage">What's prompting this?</label>
+        <textarea id="contactMessage" name="message" rows="3" placeholder="e.g. hiring key execs, preparing for a raise, cleaning up cap table..."></textarea>
+        <button type="submit" class="btn btn-primary">Request assessment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var totalQ = 7;
+  var current = 1;
+  var answers = {};
+
+  function updateProgress(){
+    document.getElementById('quizProgressBar').style.width = ((current-1)/totalQ*100) + '%';
+  }
+
+  function selectOption(q, input){
+    answers[q] = parseInt(input.value, 10);
+    var group = input.closest('.quiz-options');
+    group.querySelectorAll('.quiz-option').forEach(function(o){ o.classList.remove('selected'); });
+    input.closest('.quiz-option').classList.add('selected');
+    document.getElementById('quizNextBtn').disabled = false;
+  }
+
+  document.querySelectorAll('.quiz-options input[type=radio]').forEach(function(input){
+    input.addEventListener('change', function(){
+      var q = input.closest('.quiz-options').getAttribute('data-name');
+      selectOption(q, input);
+    });
+  });
+
+  window.quizNext = function(){
+    if (current < totalQ){
+      document.querySelector('.quiz-q[data-q="'+current+'"]').classList.remove('active');
+      current++;
+      document.querySelector('.quiz-q[data-q="'+current+'"]').classList.add('active');
+      document.getElementById('quizBackBtn').disabled = false;
+      document.getElementById('quizNextBtn').disabled = !answers['q'+current];
+      if (current === totalQ) document.getElementById('quizNextBtn').textContent = 'See my score';
+      updateProgress();
+    } else {
+      showResult();
+    }
+  };
+
+  window.quizBack = function(){
+    if (current > 1){
+      document.querySelector('.quiz-q[data-q="'+current+'"]').classList.remove('active');
+      current--;
+      document.querySelector('.quiz-q[data-q="'+current+'"]').classList.add('active');
+      document.getElementById('quizNextBtn').textContent = current === totalQ ? 'See my score' : 'Next';
+      document.getElementById('quizNextBtn').disabled = false;
+      document.getElementById('quizBackBtn').disabled = current === 1;
+      updateProgress();
+    }
+  };
+
+  function showResult(){
+    var score = 0;
+    for (var i=1;i<=totalQ;i++){ score += (answers['q'+i] || 0); }
+    document.querySelector('.quiz-q.active').classList.remove('active');
+    document.getElementById('quizNav').style.display = 'none';
+    document.getElementById('quizProgressBar').style.width = '100%';
+
+    var band = document.getElementById('quizBand');
+    var headline = document.getElementById('quizHeadline');
+    var body = document.getElementById('quizBody');
+    var summary = '';
+
+    if (score <= 10){
+      band.textContent = 'Early days';
+      band.className = 'quiz-score-band band-low';
+      headline.textContent = 'Score: ' + score + '/24 — Plan ahead';
+      body.textContent = "You're not under immediate pressure, but the best time to design an ESOP is before you need one. Worth a light-touch conversation now.";
+      summary = 'ESOP readiness score: ' + score + '/24 (Early days / plan ahead)';
+    } else if (score <= 17){
+      band.textContent = 'Good timing';
+      band.className = 'quiz-score-band band-mid';
+      headline.textContent = 'Score: ' + score + '/24 — Good timing';
+      body.textContent = "Several signals point to this being the right moment to design your ESOP properly, before cap table complexity or hiring pressure makes it harder.";
+      summary = 'ESOP readiness score: ' + score + '/24 (Good timing to design ESOP)';
+    } else {
+      band.textContent = 'High urgency';
+      band.className = 'quiz-score-band band-high';
+      headline.textContent = 'Score: ' + score + '/24 — High urgency';
+      body.textContent = "Your answers suggest real retention risk and/or cap table complexity. We'd recommend talking this week rather than letting it sit.";
+      summary = 'ESOP readiness score: ' + score + '/24 (High urgency)';
+    }
+
+    document.getElementById('quizResult').classList.add('active');
+    window._quizSummary = summary;
+  }
+
+  window.quizToContact = function(){
+    var msgField = document.getElementById('contactMessage');
+    if (msgField && window._quizSummary && !msgField.value){
+      msgField.value = window._quizSummary + '. ';
+    }
+  };
+})();
+</script>
+
+<footer>
+  <div class="container">
+    <div class="logo">SHRK<span style="color:#c9a44c">.</span></div>
+    <p style="margin-top:10px;">Esop.me &nbsp;•&nbsp; Employee Ownership Advisory &nbsp;•&nbsp; hello@esop.me</p>
+  </div>
+</footer>
+
+</body>
+</html>
