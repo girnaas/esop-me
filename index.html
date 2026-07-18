@@ -399,17 +399,20 @@
       <div class="kicker">Get started</div>
       <h2>Book your free ESOP assessment</h2>
       <p class="section-lead">Tell us a bit about your company and we'll reach out to schedule a call.</p>
-      <form action="mailto:Info@girnaas.com" method="post" enctype="text/plain">
+      <form id="leadForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeK8SW6X39L5wBOaVsXwmDtTk68Vukx108JbfQjg2BL52emzg/formResponse" method="post" target="hidden_iframe" onsubmit="prepGformSubmit(this);">
         <label for="name">Name</label>
-        <input id="name" name="name" type="text" placeholder="Your full name" required>
+        <input id="name" name="entry.197510218" type="text" placeholder="Your full name" required>
         <label for="company">Company</label>
-        <input id="company" name="company" type="text" placeholder="Company name" required>
+        <input id="company" name="entry.1899160744" type="text" placeholder="Company name" required>
         <label for="email">Work email</label>
-        <input id="email" name="email" type="email" placeholder="you@company.com" required>
+        <input id="email" name="entry.1047815715" type="email" placeholder="you@company.com" required>
         <label for="contactMessage">What's prompting this?</label>
-        <textarea id="contactMessage" name="message" rows="3" placeholder="e.g. hiring key execs, preparing for a raise, cleaning up cap table..."></textarea>
+        <textarea id="contactMessage" name="entry.1475925779" rows="3" placeholder="e.g. hiring key execs, preparing for a raise, cleaning up cap table..."></textarea>
+        <input type="hidden" id="quizSummaryField" name="entry.803465621" value="">
         <button type="submit" class="btn btn-primary">Request assessment</button>
+        <p id="formSentMsg" style="display:none; margin-top:14px; color:#7fe0a3; font-weight:600;">Thanks — we've got it. We'll be in touch shortly.</p>
       </form>
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window._gformSubmitted){document.getElementById('leadForm').style.display='none'; document.getElementById('formSentMsg').style.display='block';}"></iframe>
     </div>
   </div>
 </section>
@@ -506,6 +509,12 @@
     if (msgField && window._quizSummary && !msgField.value){
       msgField.value = window._quizSummary + '. ';
     }
+  };
+
+  window.prepGformSubmit = function(form){
+    var summaryField = document.getElementById('quizSummaryField');
+    if (summaryField) { summaryField.value = window._quizSummary || ''; }
+    window._gformSubmitted = true;
   };
 })();
 </script>
