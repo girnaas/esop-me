@@ -14,7 +14,7 @@
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #0b1f3a;
@@ -54,7 +54,7 @@
   .hero {
     background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
     color: #fff;
-    padding: 90px 0 100px;
+    padding: 90px 0 64px;
   }
   .hero .container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
   .eyebrow {
@@ -67,6 +67,7 @@
     font-weight: 600;
   }
   h1 { font-family: var(--font-headline); font-size: 50px; line-height: 1.12; margin: 0 0 20px; font-weight: 600; letter-spacing: -0.5px; }
+  h1 .accent { font-style: italic; color: var(--gold-light); font-weight: 500; }
   .hero p.lead { font-size: 18px; color: #c6cede; margin: 0 0 32px; max-width: 480px; }
   .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
@@ -95,6 +96,11 @@
   .hero-stat:last-child { border-bottom: none; }
   .hero-stat b { color: #fff; font-size: 16px; }
 
+  .trust-strip { background: var(--navy-dark); border-top: 1px solid rgba(255,255,255,0.08); padding: 18px 0; }
+  .trust-strip .container { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; }
+  .trust-item { color: #b8c0d0; font-size: 13px; font-weight: 600; letter-spacing: 0.2px; padding: 6px 22px; }
+  .trust-item + .trust-item { border-left: 1px solid rgba(255,255,255,0.15); }
+
   section { padding: 80px 0; }
   .section-alt { background: var(--bg-alt); }
   .kicker { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
@@ -111,6 +117,9 @@
   .card .num { color: var(--gold); font-weight: 800; font-size: 22px; margin-bottom: 10px; }
   .card h3 { font-family: var(--font-headline); font-weight: 600; font-size: 19px; margin: 0 0 10px; color: var(--navy); }
   .card p { color: var(--muted); font-size: 14.5px; margin: 0; }
+  .card-link { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 700; color: var(--gold); text-decoration: none; }
+  .card-link:hover { color: #a9843a; }
+  .card-link::after { content: " →"; }
 
   .process { display: flex; flex-direction: column; gap: 0; }
   .step { display: grid; grid-template-columns: 60px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid #e6e9ee; }
@@ -193,6 +202,7 @@
     h1 { font-size: 32px; }
     .grid-3 { grid-template-columns: 1fr; }
     nav { display: none; }
+    .trust-item { padding: 6px 14px; font-size: 12px; }
   }
 </style>
 </head>
@@ -203,7 +213,7 @@
     <div class="logo">SHRK</div>
     <nav>
       <a href="#how">How it works</a>
-      <a href="#why">Why ESOPs</a>
+      <a href="#services">Services</a>
       <a href="#assessment">Free assessment</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Talk to us</a>
@@ -215,7 +225,7 @@
   <div class="container">
     <div>
       <span class="eyebrow">Equity Ownership Advisory · MENA</span>
-      <h1>Give your team a real stake in what you're building.</h1>
+      <h1>Give your team a <span class="accent">real stake</span> in what you're building.</h1>
       <p class="lead">SHRK designs and implements Employee Stock Ownership Plans built for MENA legal and market realities — not a template adapted from a US or UK cap table — aligning your people with your company's upside, structured properly from cap table to payout.</p>
       <div class="cta-row">
         <a href="#assessment" class="btn btn-primary">Take the 2-min readiness assessment</a>
@@ -232,32 +242,51 @@
   </div>
 </section>
 
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-item">Built for MENA legal &amp; market realities</div>
+    <div class="trust-item">3–6 week engagements, start to rollout</div>
+    <div class="trust-item">Legal-ready documentation, not just a slide deck</div>
+  </div>
+</div>
+
 <section id="why">
   <div class="container">
     <div class="kicker">Why this matters</div>
     <h2>Equity, done badly, costs you your best people.</h2>
     <p class="section-lead">Most companies bolt on equity compensation late, inconsistently, or without a plan for dilution, vesting, or exit. SHRK builds the structure first — so ownership becomes a real retention and performance lever, not a legal afterthought.</p>
+  </div>
+</section>
+
+<section class="section-alt" id="services">
+  <div class="container">
+    <div class="kicker">Our Services</div>
+    <h2>Everything you need to launch and run an ESOP</h2>
+    <p class="section-lead">Three focused workstreams — design, documentation, and rollout — delivered as one engagement, not a checklist you're left to run yourself.</p>
     <div class="grid-3">
       <div class="card">
         <div class="num">01</div>
         <h3>Plan design</h3>
         <p>Pool sizing, vesting schedules, and eligibility rules built around your stage, runway, and hiring plan — not a generic template.</p>
+        <a href="#how" class="card-link">Learn more</a>
       </div>
       <div class="card">
         <div class="num">02</div>
-        <h3>Cap table & compliance</h3>
+        <h3>Cap table &amp; compliance</h3>
         <p>Clean modeling of dilution scenarios and documentation that holds up through your next funding round or exit.</p>
+        <a href="#how" class="card-link">Learn more</a>
       </div>
       <div class="card">
         <div class="num">03</div>
-        <h3>Communication & rollout</h3>
+        <h3>Communication &amp; rollout</h3>
         <p>Plain-language materials so your team actually understands what they're getting — and why it matters.</p>
+        <a href="#how" class="card-link">Learn more</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section-alt" id="how">
+<section id="how">
   <div class="container">
     <div class="kicker">Engagement</div>
     <h2>How an engagement runs</h2>
